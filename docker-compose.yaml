@@ -1,0 +1,30 @@
+services:
+  ppe-detection:
+    build:
+      context: .
+      secrets:
+        - axelera_email
+        - axelera_token
+      args:
+        - AXELERA_EMAIL=${AXELERA_EMAIL}
+        - VOYAGER_SDK_VER=v1.3.1
+    image: ppe-detection:0.1.0
+    privileged: true
+    network_mode: host
+    devices:
+      - /dev/dri
+      - /dev/vchiq
+    volumes:
+      - /tmp:/tmp
+      - /lib/modules:/lib/modules
+      - /run:/run
+    group_add:
+      - video
+    stdin_open: true
+    tty: true
+
+secrets:
+  axelera_email:
+    environment: AXELERA_EMAIL
+  axelera_token:
+    environment: AXELERA_TOKEN
